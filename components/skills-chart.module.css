@@ -1,0 +1,32 @@
+/* Kartu grafik: tinggi tetap supaya tabel dan chip di bawahnya tidak
+   melompat saat Chart.js selesai dimuat. */
+.chart {
+  position: relative;
+  height: 190px;
+  width: 100%;
+}
+
+.chart canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Kerangka tiga batang selama modul Chart.js masih di jalan. */
+.chart[data-ready="false"]::before {
+  content: "";
+  position: absolute;
+  inset: 10px 0;
+  background:
+    linear-gradient(var(--line) 0 0) 0 8% / 68% 10px no-repeat,
+    linear-gradient(var(--line) 0 0) 0 46% / 44% 10px no-repeat,
+    linear-gradient(var(--line) 0 0) 0 84% / 84% 10px no-repeat;
+  border-radius: 4px;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart[data-ready="false"]::before {
+    opacity: 0.6;
+  }
+}

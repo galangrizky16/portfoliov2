@@ -1,0 +1,236 @@
+/* -------------------------------------------------------------- pendidikan
+   Halaman ketiga. Bentuknya sengaja lain dari Organisasi: di sana daftar
+   bernomor dengan garis baris, di sini dua blok besar tanpa nomor. Tahun
+   duduk di kolom kiri sebagai penanda, bukan label kecil. */
+
+.page {
+  padding-bottom: 0;
+}
+
+/* ------------------------------------------------------------------- kop */
+.head {
+  padding-block: clamp(48px, 8vw, 104px) clamp(24px, 3.4vw, 40px);
+}
+
+.headTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.file {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.title {
+  max-width: 20ch;
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+.lead {
+  max-width: 54ch;
+  margin-top: clamp(16px, 2.4vw, 24px);
+}
+
+/* --------------------------------------------------------------- sekolah */
+.schools {
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+.school {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: clamp(14px, 3vw, 48px);
+  padding-block: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+
+.school:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Penanda tahun: angka display besar, garis rambut, lalu tahun akhir. */
+.years {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.2vw + 20px, 40px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--p-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.yearRule {
+  width: 28px;
+  height: 1px;
+  background: color-mix(in oklab, var(--p-ink) 26%, transparent);
+}
+
+.yearEnd {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: var(--p-muted);
+}
+
+.yearEnd[data-now="true"] {
+  color: var(--p-accent);
+}
+
+.body {
+  min-width: 0;
+}
+
+.org {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 1.6vw + 18px, 36px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+
+.degree {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: color-mix(in oklab, var(--p-ink) 84%, var(--p-bg));
+  text-wrap: pretty;
+}
+
+.place {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 58ch;
+}
+
+.points li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 1px;
+  background: color-mix(in oklab, var(--p-ink) 34%, transparent);
+}
+
+.note {
+  margin: 18px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--p-muted);
+}
+
+/* ------------------------------------------------------------------ lanjut */
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+
+.nextText {
+  max-width: 46ch;
+}
+
+.nextTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1vw + 15px, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+
+.nextBody {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* -------------------------------------------------------------- responsif */
+@media (max-width: 640px) {
+  .school {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* Di ponsel tahun jadi satu baris mendatar: 2024 — Sekarang. */
+  .years {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .year {
+    font-size: 22px;
+  }
+
+  .yearRule {
+    width: 16px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+}

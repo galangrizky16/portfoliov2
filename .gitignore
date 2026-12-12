@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# taste-skill build state (screenshots, gate reports, chrome profiles)
+.taste-skill/
+
+# tooling AI lokal (skill, command, cache) - tidak ikut deploy
+/.opencode/
+/.agents/
+/.specify/
+/specs/
+/docs/
+/AGENTS.md
+/.ignore
+/skills-lock.json
+
+# artefak build lokal
+/build.log
+/cache/
+

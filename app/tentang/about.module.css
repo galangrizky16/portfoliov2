@@ -1,0 +1,1094 @@
+/* =====================================================================
+   Tentang
+   Satu lembar surat: kop, kalimat pembuka, catatan tiga paragraf, lalu
+   tanda tangan di piring tinta. Kolom baca sama dengan Beranda supaya
+   perpindahan rute tidak menggeser teks.
+   Warna, huruf, radius, jarak, dan gerak semuanya dari token globals.css. */
+
+.main {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      112% 68% at 90% -14%,
+      color-mix(in oklab, var(--p-accent) 8%, transparent) 0%,
+      transparent 60%
+    ),
+    var(--p-bg);
+}
+
+/* Kertas berpetak: garis 1px setiap 34px, sangat tipis, lalu memudar ke
+   bawah. Petak ini hanya tekstur — tidak ada isi yang bergantung padanya. */
+.main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(72svh, 720px);
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--p-ink) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--p-ink) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 34px 34px;
+  mask-image: radial-gradient(
+    118% 92% at 22% 0%,
+    #000000 0%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.shell {
+  --pad: clamp(20px, 4.4vw, 64px);
+
+  position: relative;
+  width: calc(100% - var(--pad) - var(--pad));
+  max-width: 760px;
+  margin-left: var(--pad);
+  padding-top: clamp(32px, 5.4vw, 72px);
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+/* ---------------------------------------------------------------- kepala */
+.head {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Kop: label halaman di kiri, berkas di kanan, seperti kepala dokumen. */
+.headTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.file {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+  white-space: nowrap;
+}
+
+.head .title {
+  margin-top: clamp(22px, 3.4vw, 34px);
+  font-size: clamp(32px, 3.2vw + 22px, 64px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.head .lead {
+  max-width: 46ch;
+  margin-top: clamp(20px, 3vh, 28px);
+  font-size: clamp(15.5px, 0.4vw + 14.2px, 17.5px);
+  line-height: 1.66;
+}
+
+/* Mask reveal per baris, sama seperti Beranda: teks naik dari balik
+   jendelanya sendiri. Padding kecil menahan ekor huruf "p" dan "y". */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.maskInner {
+  display: block;
+  animation: maskIn 700ms var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Elemen lain masuk berurutan: naik 12px sambil memudar. */
+.step {
+  animation: riseIn 620ms var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes maskIn {
+  from {
+    transform: translateY(108%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------- catatan */
+.letter {
+  margin-top: clamp(40px, 6vw, 62px);
+  padding-top: clamp(24px, 3.4vw, 32px);
+  border-top: 1px solid var(--line);
+}
+
+/* Label kecil dengan garis yang mengisi sisa baris. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.labelText {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.labelLine {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vw, 24px);
+  max-width: 60ch;
+  margin-top: clamp(24px, 3.4vw, 34px);
+}
+
+.p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: var(--p-ink);
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.letter[data-shown="true"] .p,
+.letter[data-shown="true"] .closing {
+  animation: riseIn 640ms var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Paragraf pembuka sedikit lebih besar, dibuka huruf awal seperti surat. */
+.p.opening {
+  font-size: clamp(18px, 0.5vw + 16.5px, 20.5px);
+  line-height: 1.66;
+}
+
+.opening::first-letter {
+  float: left;
+  margin: 0.04em 0.1em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.35em;
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: var(--p-ink);
+}
+
+.closing {
+  max-width: 44ch;
+  margin: clamp(22px, 3.2vw, 30px) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.1vw + 15px, 24px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  color: var(--p-ink);
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* ---------------------------------------------------------- tanda tangan */
+/* Penutup surat menempel di bawah kalimat terakhir, satu kolom rata kiri:
+   salam, tanda tangan, lalu blok pengesahan. Jarak kolom `.body` dibatalkan
+   lalu diganti jarak pendek, supaya salam terasa menyambung kalimatnya. */
+.sign {
+  margin-top: calc(clamp(10px, 1.6vw, 14px) - clamp(18px, 2.4vw, 24px));
+}
+
+/* Judul bagian hanya untuk pembaca layar; tampilannya cukup tanda tangan. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.salute {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--p-muted);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sign[data-shown="true"] .salute {
+  animation: riseIn 560ms var(--ease) 120ms both;
+}
+
+/* Nama dalam huruf sambung, satu warna tinta. Warnanya bukan hitam pekat:
+   sedikit aksen dicampur, seperti tinta yang belum kering. */
+.signature {
+  margin: clamp(2px, 0.8vw, 6px) 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(56px, 8.6vw, 76px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0;
+  color: color-mix(in oklab, var(--p-ink) 84%, var(--p-accent));
+  rotate: -0.9deg;
+  transform-origin: left center;
+}
+
+/* Tinta "ditulis": mask bergerak dari kiri ke kanan, jadi huruf muncul
+   seperti pena yang berjalan — tanpa fade, tanpa geser. Padding menahan
+   ekor huruf sambung yang keluar dari kotak baris. */
+.signInk {
+  display: inline-block;
+  padding: 0.24em 0.12em;
+  margin: -0.24em -0.12em;
+  clip-path: inset(0 100% 0 0);
+}
+
+.sign[data-shown="true"] .signInk {
+  animation: writeIn 1150ms cubic-bezier(0.42, 0, 0.24, 1) 280ms forwards;
+}
+
+@keyframes writeIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Nama tercetak dan peran, rata kiri di bawah tinta. */
+.signMeta {
+  margin-top: clamp(10px, 1.6vw, 14px);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sign[data-shown="true"] .signMeta {
+  animation: riseIn 560ms var(--ease) 1520ms both;
+}
+
+.signName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--p-ink);
+}
+
+.signRole {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--p-muted);
+}
+
+.signPlace {
+  margin: clamp(7px, 1.1vw, 10px) 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--p-muted) 78%, transparent);
+}
+
+/* ------------------------------------------------------------ perjalanan */
+/* ============================================================== perjalanan
+   Peta rute. Bagian ini keluar dari kolom baca: satu lembar peta lipat
+   selebar area isi, biru laut di kiri tempat kartu perhentian duduk, daratan
+   di kanan, dan tepi sobek di antaranya. Selama bagian bergulir, lembarnya
+   menempel di layar dan pesawat terbang dari satu perhentian ke berikutnya.
+
+   Tanpa JavaScript, tanpa gerak, atau di layar sempit, semuanya jatuh
+   kembali menjadi peta diam di atas daftar perhentian biasa. */
+
+.atlas {
+  --pad: clamp(20px, 4.4vw, 64px);
+  --atlas-pad: clamp(20px, 3.4vw, 64px);
+  --nav-h: 0px;
+  --map-sea: color-mix(in oklab, var(--p-accent) 13%, var(--p-bg));
+  --map-land: var(--p-bg);
+  --map-edge: color-mix(in oklab, var(--p-ink) 15%, transparent);
+  --map-line: color-mix(in oklab, var(--p-ink) 9%, transparent);
+
+  position: relative;
+  margin-top: clamp(52px, 7vw, 84px);
+}
+
+:global(:root[data-theme="dark"]) .atlas {
+  --map-sea: color-mix(in oklab, var(--p-accent) 18%, var(--p-bg));
+  --map-land: color-mix(in oklab, var(--p-ink) 6%, var(--p-bg));
+  --map-edge: color-mix(in oklab, #000000 55%, transparent);
+  --map-line: color-mix(in oklab, var(--p-ink) 8%, transparent);
+}
+
+@media (max-width: 1099px) {
+  .atlas {
+    --nav-h: 64px;
+  }
+}
+
+/* ---------------------------------------------------------------- kepala */
+.atlasHead {
+  width: calc(100% - var(--pad) - var(--pad));
+  max-width: 760px;
+  margin-left: var(--pad);
+}
+
+.atlasKop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.atlasTitle {
+  max-width: 22ch;
+  margin-top: clamp(18px, 2.6vw, 26px);
+  font-size: clamp(26px, 1.5vw + 19px, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.atlasLead {
+  max-width: 54ch;
+  margin: clamp(14px, 2vw, 18px) 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------- panggung
+   Gulir panjang: empat ruas rute, masing-masing satu layar. Tanpa gulir,
+   panggung hanya mewadahi peta dan daftar seperti bagian halaman biasa. */
+.atlasStage {
+  position: relative;
+  margin-top: clamp(28px, 3.6vw, 44px);
+}
+
+.atlas[data-pin="true"] .atlasStage {
+  height: 460svh;
+  border-block: 1px solid var(--line);
+  background: var(--map-sea);
+}
+
+.atlasPin {
+  position: relative;
+  padding-inline: var(--pad);
+}
+
+.atlas[data-pin="true"] .atlasPin {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100svh - var(--nav-h));
+  padding-inline: 0;
+  overflow: hidden;
+  background: var(--map-sea);
+}
+
+/* Tepi sobek: pita biru laut bergerigi yang menutup tepi kiri peta, jadi
+   daratan terlihat robek tepat di batas kolom teks. */
+.atlas[data-pin="true"] .atlasPin::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 42%;
+  width: 46px;
+  background: var(--map-sea);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='120'%3E%3Cpath d='M0 0H28L44 14L26 31L50 47L31 64L56 81L34 98L45 111L28 120H0Z'/%3E%3C/svg%3E")
+    0 0 / 46px 92px repeat-y;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='120'%3E%3Cpath d='M0 0H28L44 14L26 31L50 47L31 64L56 81L34 98L45 111L28 120H0Z'/%3E%3C/svg%3E")
+    0 0 / 46px 92px repeat-y;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ peta
+   Tanpa gulir, peta menjadi satu lembar potret di tengah kolom. Rasionya
+   sama dengan bidang gambarnya, jadi tidak ada yang gepeng: label, garis
+   pantai, dan rute tetap sebanding. */
+.atlasMap {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  aspect-ratio: 720 / 900;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--map-sea);
+}
+
+/* Saat menempel, peta mengisi seluruh sisi kanan panggung. */
+.atlas[data-pin="true"] .atlasMap {
+  position: absolute;
+  inset: 0 0 0 42%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.atlasPlate {
+  position: absolute;
+  inset: 0;
+}
+
+/* Kamera bergeser sedikit sepanjang rute, seperti peta yang dipegang.
+   Lembar dipotong dari tengah, bukan dari kiri atas: kalau panel menyempit,
+   yang hilang adalah tepi barat dan timur, bukan rutenya. */
+.atlas[data-pin="true"] .atlasPlate {
+  left: 50%;
+  translate: -53% 0;
+  transform: scale(calc(1 + var(--p, 0) * 0.05));
+  transform-origin: 53% 50%;
+}
+
+.atlasSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.atlasSea {
+  fill: var(--map-sea);
+}
+
+.atlasGraticule {
+  fill: none;
+  stroke: var(--map-line);
+  stroke-width: 1;
+}
+
+/* Bayangan daratan: garis pantai yang sama, digeser turun sedikit. */
+.atlasLandEdge {
+  fill: var(--map-edge);
+  transform: translate(0, 8px);
+}
+
+.atlasLand {
+  fill: var(--map-land);
+  stroke: color-mix(in oklab, var(--p-ink) 52%, transparent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+/* Bintik halus di daratan: tekstur kertas peta, bukan isi. */
+.atlasLandSnow {
+  stroke: none;
+  pointer-events: none;
+}
+
+.atlasSnowdot {
+  fill: color-mix(in oklab, var(--p-ink) 15%, transparent);
+}
+
+/* Jalan dan kanal: dua lapis tipis yang memberi bentuk kota tanpa mengalahkan
+   rute. Kanal sedikit kebiruan, jalan sedikit keabu-abuan. */
+.atlasRoad {
+  fill: none;
+  stroke: color-mix(in oklab, var(--p-ink) 15%, transparent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.atlasCanal {
+  fill: none;
+  stroke: color-mix(in oklab, var(--p-accent) 20%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.atlasIsle {
+  fill: var(--map-land);
+  stroke: color-mix(in oklab, var(--p-ink) 34%, transparent);
+  stroke-width: 1.6;
+}
+
+.atlasRiver {
+  fill: none;
+  stroke: color-mix(in oklab, var(--p-accent) 26%, transparent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.atlasRipple {
+  fill: none;
+  stroke: color-mix(in oklab, var(--p-ink) 9%, transparent);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.atlasSeaName {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  fill: color-mix(in oklab, var(--p-ink) 32%, transparent);
+}
+
+.atlasDistrict {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  fill: color-mix(in oklab, var(--p-ink) 26%, transparent);
+}
+
+.atlasChart {
+  fill: none;
+  stroke: color-mix(in oklab, var(--p-ink) 30%, transparent);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.atlasChartText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  fill: color-mix(in oklab, var(--p-ink) 40%, transparent);
+}
+
+/* Rute: garis putus-putus tipis sebagai rencana, lalu satu garis aksen per
+   ruas yang tergambar mengikuti gulir. */
+.atlasRouteBase {
+  fill: none;
+  stroke: color-mix(in oklab, var(--p-ink) 30%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 8;
+}
+
+.atlasLeg {
+  fill: none;
+  stroke: var(--p-accent);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+
+/* --------------------------------------------------------------- penanda */
+.atlasPins {
+  position: absolute;
+  inset: 0;
+}
+
+.atlasPinItem {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  width: 0;
+  height: 0;
+}
+
+.atlasPinDot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+  border: 2.5px solid color-mix(in oklab, var(--p-accent) 40%, var(--p-bg));
+  border-radius: 50%;
+  background: var(--map-land);
+  transition:
+    background-color 260ms var(--ease),
+    border-color 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+}
+
+.atlasPinName {
+  position: absolute;
+  left: 0;
+  bottom: 13px;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--p-ink) 74%, transparent);
+}
+
+/* Perhentian yang sudah dicapai mengisi titiknya. */
+.atlas[data-arrived="0"] .atlasPins > :nth-child(1) .atlasPinDot,
+.atlas[data-arrived="1"] .atlasPins > :nth-child(-n + 2) .atlasPinDot,
+.atlas[data-arrived="2"] .atlasPins > :nth-child(-n + 3) .atlasPinDot,
+.atlas[data-arrived="3"] .atlasPins > :nth-child(-n + 4) .atlasPinDot,
+.atlas[data-arrived="4"] .atlasPins > :nth-child(-n + 5) .atlasPinDot {
+  background: var(--p-accent);
+  border-color: var(--map-land);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--p-accent) 22%, transparent);
+}
+
+/* ---------------------------------------------------------------- pesawat */
+.atlasPlane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  /* Ikon pesawat menghadap ke atas; rotasi jalur 0° = ke kanan, jadi +90°
+     supaya hidungnya selalu searah perjalanan. */
+  rotate: calc(var(--rot, 0deg) + 90deg);
+  opacity: 0;
+  filter: drop-shadow(0 2px 6px color-mix(in oklab, var(--p-ink) 28%, transparent));
+}
+
+.atlas[data-pin="true"] .atlasPlane {
+  opacity: 1;
+}
+
+.atlasPlane svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.planeBody {
+  fill: var(--map-land);
+  stroke: var(--p-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.planeFold {
+  fill: none;
+  stroke: var(--p-ink);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+/* -------------------------------------------------------------- hitungan */
+.atlasKm {
+  position: absolute;
+  z-index: 4;
+  left: var(--atlas-pad);
+  top: clamp(18px, 3.4vh, 36px);
+  display: none;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+  pointer-events: none;
+}
+
+.atlas[data-pin="true"] .atlasKm {
+  display: flex;
+}
+
+.atlasKmN {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--p-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ perhentian */
+.atlasSide {
+  position: relative;
+}
+
+.atlas[data-pin="true"] .atlasSide {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  width: 42%;
+}
+
+.atlasStops {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 5.6vw, 44px);
+  margin: 0;
+  padding: clamp(24px, 3.4vw, 40px) 0 clamp(8px, 1.6vw, 16px);
+  list-style: none;
+}
+
+.atlas[data-pin="true"] .atlasStops {
+  display: block;
+  height: 100%;
+  padding: 0;
+}
+
+.atlasStop {
+  padding-top: clamp(20px, 2.6vw, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.atlasStop:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Saat menempel, kartu bertumpuk di satu tempat dan berganti bergiliran.
+   Kartu yang pergi meredup cepat; yang datang menyusul, jadi tidak ada dua
+   teks yang saling menembus. */
+.atlas[data-pin="true"] .atlasStop {
+  position: absolute;
+  left: var(--atlas-pad);
+  top: 50%;
+  width: min(380px, calc(100% - var(--atlas-pad) * 2));
+  padding-top: 0;
+  border-top: 0;
+  isolation: isolate;
+  translate: 0 calc(-50% + 14px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms var(--ease),
+    translate 150ms var(--ease),
+    visibility 0s linear 150ms;
+}
+
+.atlas[data-step="0"] .atlasStop:nth-child(1),
+.atlas[data-step="1"] .atlasStop:nth-child(2),
+.atlas[data-step="2"] .atlasStop:nth-child(3),
+.atlas[data-step="3"] .atlasStop:nth-child(4),
+.atlas[data-step="4"] .atlasStop:nth-child(5) {
+  translate: 0 -50%;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 380ms var(--ease) 90ms,
+    translate 380ms var(--ease) 90ms,
+    visibility 0s;
+}
+
+/* Rel kemajuan di tepi kiri: satu garis rambut, terisi sesuai --p. */
+.atlasRail {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: none;
+  width: 2px;
+  background: color-mix(in oklab, var(--p-ink) 8%, transparent);
+  pointer-events: none;
+}
+
+.atlas[data-pin="true"] .atlasRail {
+  display: block;
+}
+
+.atlasRailFill {
+  display: block;
+  width: 100%;
+  height: calc(var(--p, 0) * 100%);
+  background: var(--p-accent);
+}
+
+/* Bukit dan awan dibuang: peta ini hanya menandai tempat yang benar-benar
+   ada di CV, bukan lanskap karangan. */
+
+.atlasNum {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--p-accent);
+}
+
+/* Baris atas kartu: nomor urut di kiri, jenis dan tahun di kanan. Satu
+   garis, jadi kartu punya satu tepi atas yang jelas. */
+.atlasStopTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.atlasPlace {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--p-accent) 58%, var(--p-muted));
+}
+
+.atlasYears {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: color-mix(in oklab, var(--p-ink) 74%, transparent);
+  text-align: right;
+}
+
+.atlasOrg {
+  margin: 9px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 0.9vw + 15px, 27px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+
+.atlasRole {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--p-ink) 66%, var(--map-sea));
+  text-wrap: pretty;
+}
+
+.atlasText {
+  margin: 11px 0 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--p-ink) 82%, var(--p-bg));
+  text-wrap: pretty;
+}
+
+.atlasFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlasFacts li {
+  padding: 4px 9px;
+  border: 1px solid color-mix(in oklab, var(--p-ink) 16%, transparent);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  color: var(--p-muted);
+}
+
+/* ------------------------------------------------------------- responsif
+   Di antara 760 dan 1099px belum ada panggung menempel, tapi lebarnya cukup
+   untuk dua kolom: daftar di kiri, peta diam di kanan yang ikut menyusuri
+   daftar. Di bawah 760px keduanya bertumpuk, peta di atas sebagai lembar
+   potret. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .atlasStage {
+    margin-top: clamp(24px, 4vw, 36px);
+  }
+
+  .atlasPin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(24px, 3.6vw, 48px);
+    align-items: start;
+  }
+
+  .atlasMap {
+    position: sticky;
+    top: calc(var(--nav-h) + 20px);
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    /* Di sini peta hanya rujukan, bukan panggung: cukup setinggi layar,
+       sisanya dipotong, jadi kartu di kiri tidak kehilangan pasangannya. */
+    max-width: min(100%, calc(72svh - var(--nav-h)));
+    justify-self: end;
+  }
+
+  .atlasSide {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .atlasStops {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 759px) {
+  .atlasStage {
+    margin-top: clamp(24px, 4vw, 36px);
+  }
+
+  .atlasMap {
+    margin-inline: auto;
+  }
+
+  /* Ponsel: peta menutup sisi atas panggung, kartu perhentian menjadi lembar
+     kertas di sisi bawah. Satu kartu per langkah, jadi peta dan daftar tidak
+     lagi tampil dua kali seperti pada daftar statis. */
+  .atlas[data-pin="true"] .atlasStage {
+    height: 420svh;
+  }
+
+  /* Tepi sobek vertikal hanya masuk akal untuk belahan kiri-kanan. */
+  .atlas[data-pin="true"] .atlasPin::before {
+    display: none;
+  }
+
+  .atlas[data-pin="true"] .atlasMap {
+    inset: 0;
+  }
+
+  /* Peta dipaskan di tengah bidang, bukan dipotong dari kiri, supaya seluruh
+     rute dari Pasar Baru sampai Kemayoran tetap terlihat. */
+  .atlas[data-pin="true"] .atlasPlate {
+    left: 50%;
+    translate: -50% -5%;
+    transform: scale(calc(1 + var(--p, 0) * 0.03));
+    transform-origin: 50% 45%;
+  }
+
+  /* Kartu menjadi lembar mengambang di dasar peta: tingginya ikut isi, jadi
+     tidak ada bidang kosong di bawah chip. Lapisan ini tidak menangkap
+     sentuhan selain pada kartunya sendiri. */
+  .atlas[data-pin="true"] .atlasSide {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .atlas[data-pin="true"] .atlasStop {
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: auto;
+    max-height: 62%;
+    padding: 16px 18px 18px;
+    background: var(--map-land);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--p-ink) 55%, transparent);
+    translate: 0 18px;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+
+  .atlas[data-step="0"] .atlasStop:nth-child(1),
+  .atlas[data-step="1"] .atlasStop:nth-child(2),
+  .atlas[data-step="2"] .atlasStop:nth-child(3),
+  .atlas[data-step="3"] .atlasStop:nth-child(4),
+  .atlas[data-step="4"] .atlasStop:nth-child(5) {
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .head .title {
+    font-size: clamp(31px, 9.2vw, 42px);
+  }
+
+  .p {
+    font-size: 16px;
+  }
+
+  .p.opening {
+    font-size: 17.5px;
+  }
+
+  .opening::first-letter {
+    font-size: 3.1em;
+  }
+
+  .atlasStops {
+    gap: 30px;
+  }
+}
+
+/* ---------------------------------------------------------------- gerak
+   Isi surat tidak boleh datang sepotong demi sepotong. Di layar sempit dan
+   di perangkat sentuh — iPhone, iPad, dan ponsel pada umumnya — semuanya
+   langsung terbaca begitu halaman dibuka: tanpa gerak masuk, tanpa jeda
+   bertingkat, dan tanda tangan sudah utuh. Gerak hanya dipakai di layar
+   lebar yang memang punya ruang untuknya. */
+@media (prefers-reduced-motion: reduce), (max-width: 759px), (hover: none) and (pointer: coarse) {
+  .maskInner,
+  .step,
+  .p,
+  .closing,
+  .salute,
+  .signMeta {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .signInk,
+  .sign[data-shown="true"] .signInk {
+    clip-path: inset(0 0 0 0);
+    animation: none;
+  }
+
+  .atlasPinDot,
+  .atlasPlane {
+    transition: none;
+  }
+}

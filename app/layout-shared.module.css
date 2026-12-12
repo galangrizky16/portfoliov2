@@ -1,0 +1,345 @@
+/* --------------------------------------------------------------- layout
+   Ukuran isi dan jarak antar-halaman. Semua halaman memakai kolom yang
+   sama, supaya perpindahan rute tidak membuat teks melompat. */
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+/* Tinggi satu layar dikurangi bar atas, dipakai hero setiap halaman. */
+.viewport {
+  min-height: calc(100svh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------- tipografi */
+.kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: var(--display-weight);
+  line-height: 1.02;
+  letter-spacing: var(--display-tracking-xl);
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: var(--display-weight);
+  line-height: 1.08;
+  letter-spacing: var(--display-tracking);
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+
+.h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--display-weight);
+  line-height: 1.2;
+  letter-spacing: var(--display-tracking);
+  color: var(--p-ink);
+}
+
+.lead {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--t-lead);
+  line-height: 1.65;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+.body {
+  margin: 0;
+  max-width: 68ch;
+  font-size: var(--t-body);
+  line-height: 1.7;
+  color: var(--p-ink);
+}
+
+.muted {
+  color: var(--p-muted);
+}
+
+/* ------------------------------------------------------------ kerangka halaman */
+.page {
+  display: flex;
+  flex-direction: column;
+  /* Bar tetap di atas; halaman baru mulai tepat di bawahnya. */
+  padding-top: 64px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-width: 60ch;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* ---------------------------------------------------------------- tombol */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--r-btn);
+  background: var(--p-action);
+  color: var(--p-action-ink);
+  font-family: var(--font-text);
+  font-size: var(--t-small);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--m-in) var(--ease),
+    border-color var(--m-in) var(--ease),
+    color var(--m-in) var(--ease),
+    transform var(--m-press) var(--ease);
+}
+
+.btn:hover {
+  background: color-mix(in oklab, var(--p-action) 88%, #000000);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btnGhost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--p-ink);
+}
+
+.btnGhost:hover {
+  background: var(--p-hover);
+}
+
+/* ------------------------------------------------------------------ chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--p-surface);
+  color: var(--p-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.chipStrong {
+  border-color: color-mix(in oklab, var(--p-accent) 32%, transparent);
+  background: color-mix(in oklab, var(--p-accent) 8%, transparent);
+  color: var(--p-accent);
+}
+
+/* ---------------------------------------------------------------- kartu */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--p-raised);
+  box-shadow: 0 1px 0 var(--p-edge) inset;
+  transition:
+    border-color var(--m-in) var(--ease),
+    transform var(--m-in) var(--ease),
+    box-shadow var(--m-in) var(--ease);
+}
+
+.cardLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cardLink:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* ------------------------------------------------------------------ daftar */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  position: relative;
+  padding-left: 18px;
+  font-size: var(--t-small);
+  line-height: 1.65;
+  color: var(--p-muted);
+}
+
+.listItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+/* ------------------------------------------------------------- linimasa */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) 0 var(--s-6) 28px;
+  border-left: 1px solid var(--line);
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: calc(var(--s-5) + 7px);
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--p-bg);
+  border-radius: 999px;
+  background: var(--p-accent);
+}
+
+.entryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.entryOrg {
+  margin: 0;
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--p-ink);
+}
+
+.entryMeta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--p-muted);
+}
+
+/* -------------------------------------------------------------------- aksi */
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+/* ------------------------------------------------------------ tautan teks */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--p-accent);
+  font-size: var(--t-small);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------- responsif */
+@media (max-width: 640px) {
+  .entry {
+    padding-left: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .cardLink {
+    transition: none;
+  }
+
+  .cardLink:hover {
+    transform: none;
+  }
+}

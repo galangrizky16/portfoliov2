@@ -1,0 +1,274 @@
+/* ------------------------------------------------------------ kompetensi
+   Halaman keempat. Bentuknya sengaja lain dari Organisasi (daftar bernomor
+   dengan garis baris) dan Pendidikan (dua blok besar bertahun): di sini
+   tiap kompetensi duduk dalam tiga kolom — nomor, uraian, lalu bukti di
+   kanan. Kolom bukti yang membuatnya bukan sekadar daftar kata. */
+
+.page {
+  padding-bottom: 0;
+}
+
+/* ------------------------------------------------------------------- kop */
+.head {
+  padding-block: clamp(48px, 8vw, 104px) clamp(24px, 3.4vw, 40px);
+}
+
+.headTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.file {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.title {
+  max-width: 22ch;
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+.lead {
+  max-width: 56ch;
+  margin-top: clamp(16px, 2.4vw, 24px);
+}
+
+/* ---------------------------------------------------------------- baris
+   Garis atas tiap baris, bukan kartu. Nomor kecil di kiri, uraian di
+   tengah, bukti di kanan. */
+.board {
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 260px);
+  gap: clamp(16px, 3vw, 40px);
+  padding-block: clamp(28px, 3.6vw, 40px);
+  border-top: 1px solid var(--line);
+}
+
+.row:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.9;
+  color: var(--p-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  min-width: 0;
+}
+
+.areaTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1vw + 14px, 27px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+
+.areaLead {
+  max-width: 52ch;
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+/* Alat kerja sebagai teks mono kecil, dipisah garis rambut — bukan pil
+   berwarna yang membuat setiap baris terlihat sama. */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  color: var(--p-muted);
+}
+
+.tool + .tool::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 9px;
+  margin-inline: 9px;
+  vertical-align: -1px;
+  background: var(--line-strong);
+}
+
+/* ---------------------------------------------------------------- bukti */
+.side {
+  min-width: 0;
+  padding-left: clamp(0px, 1.4vw, 20px);
+  border-left: 1px solid var(--line);
+}
+
+.sideLabel {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.where {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--p-ink);
+}
+
+.proof {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  color: var(--p-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: gap var(--m-out) var(--ease);
+}
+
+.jump:hover {
+  gap: 9px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jump:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------ kaki */
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding-block: clamp(32px, 4vw, 48px) clamp(56px, 8vw, 104px);
+  border-top: 1px solid var(--line);
+}
+
+.nextText {
+  max-width: 46ch;
+}
+
+.nextTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1vw + 15px, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--p-ink);
+  text-wrap: balance;
+}
+
+.nextBody {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* -------------------------------------------------------------- responsif */
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 4px 14px;
+  }
+
+  /* Bukti turun ke bawah uraian, masih dengan garis kirinya. */
+  .side {
+    grid-column: 2;
+    margin-top: 16px;
+    padding-left: 14px;
+  }
+
+  .num {
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .num {
+    margin-bottom: 6px;
+  }
+
+  .side {
+    grid-column: 1;
+    margin-top: 14px;
+    padding-left: 12px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jump {
+    transition: none;
+  }
+}

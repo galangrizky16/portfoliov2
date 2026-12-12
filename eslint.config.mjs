@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored skill and its browser build state: not part of the app build.
+    ".opencode/**",
+    ".taste-skill/**",
   ]),
 ]);
 

@@ -1,0 +1,374 @@
+/* =====================================================================
+   Lapisan gerak
+   Semua animasi lintas halaman tinggal di sini: sorotan kursor, transisi
+   rute, animasi masuk saat digulir, tombol magnet, kartu miring, marquee,
+   dan bidang gradien yang bergerak.
+
+   Aturan yang dipegang di seluruh berkas ini:
+   - hanya `transform` dan `opacity` yang dianimasikan, supaya tidak ada
+     layout yang dihitung ulang tiap bingkai;
+   - animasi masuk baru aktif setelah `data-motion="true"` dipasang oleh
+     JavaScript, jadi tanpa JS halaman tetap terbaca utuh;
+   - semuanya dimatikan di blok `prefers-reduced-motion` paling bawah. */
+
+/* ------------------------------------------------------------ sorotan kursor
+   Lapisan ini menutupi seluruh jendela tapi tidak menangkap klik. Titiknya
+   memakai `mix-blend-mode: difference` supaya tetap terlihat di atas kertas
+   putih maupun panel gelap. */
+.cursorLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  pointer-events: none;
+  display: none;
+}
+
+html[data-cursor="on"] .cursorLayer {
+  display: block;
+}
+
+.cursorDot,
+.cursorGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  will-change: transform;
+}
+
+.cursorDot {
+  width: 6px;
+  height: 6px;
+  background: var(--p-accent);
+}
+
+.cursorGlow {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--p-accent) 13%, transparent) 0%,
+    transparent 68%
+  );
+  opacity: 0.9;
+}
+
+/* ------------------------------------------------------- transisi halaman
+   Tirai seukuran jendela. Warnanya kertas, bukan hitam, jadi perpindahan
+   terasa seperti halaman yang ditutup, bukan layar yang mati. */
+.routeVeil {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  background: var(--p-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease);
+}
+
+.routeVeil[data-phase="out"] {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Saat tirai menutup, isi halaman ikut mundur sedikit: kedalaman, bukan
+   sekadar lapisan putih. */
+.routeVeil[data-phase="out"] ~ * {
+  transform: scale(0.994);
+}
+
+.routeVeil[data-phase="in"] {
+  opacity: 0;
+}
+
+/* Garis progres di tepi atas. Skalanya digerakkan dari JavaScript, jadi
+   transformasinya tidak memicu layout. */
+.routeBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 100%;
+  height: 2px;
+  transform-origin: left center;
+  background: var(--p-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 180ms var(--ease),
+    opacity 200ms var(--ease);
+}
+
+.routeBar[data-on="true"] {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------- masuk saat gulir
+   Blok bertanda `data-scroll` bergerak naik 18px dan memudar masuk sekali.
+   Jaraknya pendek karena yang dibaca adalah isinya, bukan gerakannya. */
+html[data-motion] [data-motion="true"] [data-scroll] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 560ms var(--ease),
+    transform 560ms var(--ease);
+}
+
+html[data-motion] [data-motion="true"] [data-scroll][data-inview="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Varian tanpa gerak: hanya memudar. Dipakai baris daftar yang sudah punya
+   garis rambut sendiri, supaya tidak ada dua gerak bertumpuk. */
+html[data-motion] [data-motion="true"] [data-scroll="fade"] {
+  transform: none;
+}
+
+/* ------------------------------------------------------------- tombol magnet
+   `--mx`/`--my` diisi oleh hook; di sini hanya dipakai. Tombol tetap
+   terlihat diam kalau hook tidak berjalan (layar sentuh, gerak dikurangi). */
+.magnet {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------- kartu miring
+   Sudut diisi `--rx`/`--ry`. Perspektifnya dipasang di elemen, bukan di
+   induk, supaya tidak menciptakan ruang 3D untuk seluruh halaman. */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 420ms var(--ease);
+  will-change: transform;
+}
+
+.tilt[data-live="true"] {
+  transition: transform 120ms linear;
+}
+
+/* ------------------------------------------------------------------ marquee
+   Dua salinan isi yang bergeser tepat satu lebar salinan, lalu berulang.
+   Tidak ada pengukuran di JavaScript: jarak tempuhnya -50% dari total. */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 8%,
+    #000000 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 8%,
+    #000000 92%,
+    transparent 100%
+  );
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.marquee[data-paused="true"] .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marquee:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ------------------------------------------------------------- gradien hidup
+   Dua bidang warna aksen yang mengalir sangat pelan di belakang hero.
+   Animasinya hanya `transform` pada lapisan ber-blur, jadi tetap murah;
+   warnanya dari token aksen yang sama dengan sisa halaman. */
+.aurora {
+  position: absolute;
+  inset: -18% -12%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.55;
+}
+
+.auroraBlob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  will-change: transform;
+}
+
+.auroraBlob:nth-child(1) {
+  top: 6%;
+  right: 4%;
+  width: 46%;
+  height: 58%;
+  background: color-mix(in oklab, var(--p-accent) 26%, transparent);
+  animation: auroraA 26s ease-in-out infinite alternate;
+}
+
+.auroraBlob:nth-child(2) {
+  bottom: 2%;
+  right: 26%;
+  width: 34%;
+  height: 46%;
+  background: color-mix(in oklab, var(--p-accent) 14%, transparent);
+  animation: auroraB 32s ease-in-out infinite alternate;
+}
+
+@keyframes auroraA {
+  from {
+    transform: translate3d(-4%, 3%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(7%, -5%, 0) scale(1.12);
+  }
+}
+
+@keyframes auroraB {
+  from {
+    transform: translate3d(5%, -2%, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(-6%, 4%, 0) scale(0.94);
+  }
+}
+
+/* ------------------------------------------------------------- objek melayang
+   Lembar kertas kecil yang melayang di sekitar potret: arsip, SOP, daftar
+   hadir. Naik-turun pelan dengan fase berbeda supaya tidak bergerak
+   serempak. */
+.floatLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.floatCard {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--p-raised) 88%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 24px -18px var(--p-shadow);
+  animation: floatY 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.floatLabel {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.floatValue {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--p-ink);
+  white-space: nowrap;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tilt-z, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(var(--tilt-z, 0deg));
+  }
+}
+
+/* ---------------------------------------------------------------- kanvas
+   Partikel menutupi area hero tapi tidak menangkap klik. */
+.particleCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particleLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* ------------------------------------------------------------ gerak dikurangi
+   Semua yang bergerak berhenti di sini. Blok yang tadinya disembunyikan
+   untuk animasi masuk dikembalikan ke keadaan terlihat. */
+@media (prefers-reduced-motion: reduce) {
+  .cursorLayer,
+  .routeBar {
+    display: none;
+  }
+
+  .routeVeil {
+    transition: none;
+  }
+
+  .magnet,
+  .tilt {
+    transform: none;
+    transition: none;
+  }
+
+  .marqueeTrack {
+    animation: none;
+  }
+
+  .auroraBlob,
+  .floatCard {
+    animation: none;
+  }
+
+  .marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .marqueeTrack {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    animation: none;
+  }
+
+  html[data-motion] [data-motion="true"] [data-scroll] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Di layar sentuh, kursor bawaan tetap dipakai dan marquee tidak butuh
+   apa pun: tidak ada yang bergantung pada posisi kursor di sana. */
+@media (hover: none) {
+  html[data-cursor="on"] body {
+    cursor: auto;
+  }
+}

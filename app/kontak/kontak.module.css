@@ -1,0 +1,338 @@
+/* ------------------------------------------------------------------ kontak
+   Halaman kelima. Bentuknya mengikuti cara orang benar-benar menghubungi:
+   daftar saluran di kiri, keterangan di kanan. Tanpa kartu, tanpa formulir.
+   Garis rambut memisahkan saluran, bukan kotak yang membingkainya. */
+
+.page {
+  padding-bottom: 0;
+}
+
+/* ------------------------------------------------------------------- kop */
+.head {
+  padding-block: clamp(48px, 8vw, 104px) clamp(24px, 3.4vw, 40px);
+}
+
+.headTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.file {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.title {
+  max-width: 18ch;
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+.lead {
+  max-width: 52ch;
+  margin-top: clamp(16px, 2.4vw, 24px);
+}
+
+/* ------------------------------------------------------------------ isi
+   Dua kolom dengan perbandingan 1.55 : 1. Saluran di kiri mendapat ruang
+   untuk alamat panjang; keterangan di kanan tetap sempit supaya tidak
+   berubah jadi paragraf kedua. */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+/* -------------------------------------------------------------- saluran
+   Tiap baris: ikon, label dan alamat, tombol salin. Garis atas dan bawah
+   saja, tanpa kotak di sekelilingnya. */
+.channels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 20px);
+  padding-block: clamp(18px, 2.2vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+
+.channelIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--p-muted);
+  transition: color var(--m-out) var(--ease);
+}
+
+.channel:hover .channelIcon {
+  color: var(--p-accent);
+}
+
+.channelText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.channelLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+/* Penanda saluran tercepat: teks kecil berwarna aksen, bukan pil penuh. */
+.primary {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--p-accent) 12%, transparent);
+  color: var(--p-accent);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+}
+
+.channelValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(15px, 0.4vw + 13px, 17px);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--p-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--m-out) var(--ease);
+}
+
+.channelValue:hover {
+  color: var(--p-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.channelValue:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ----------------------------------------------------------- salin alamat
+   Tombol kecil tanpa isi berlebih: ikon dan label mono. Setelah disalin,
+   label berganti sendiri lalu kembali. */
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--p-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    background-color var(--m-out) var(--ease);
+}
+
+.copy:hover {
+  color: var(--p-ink);
+  border-color: var(--line-strong);
+  background: var(--p-hover);
+}
+
+.copy:active {
+  transform: translateY(1px);
+}
+
+.copy:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- sisi
+   Keterangan yang tidak butuh kolom sendiri di kiri: status, domisili,
+   waktu balasan, lalu catatan dan CV. */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 32px);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.factLabel {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.factValue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--p-ink);
+  text-wrap: pretty;
+}
+
+.factValue > svg {
+  flex-shrink: 0;
+  color: var(--p-muted);
+}
+
+/* ---------------------------------------------------------------- catatan
+   Blok berlatarkan permukaan, bukan kartu dengan bayangan: satu-satunya
+   bidang berwarna di halaman ini, supaya terlihat sebagai sisipan. */
+.note {
+  padding: 16px 18px;
+  border-left: 2px solid var(--p-accent);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--p-surface);
+}
+
+.noteTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--p-ink);
+}
+
+.noteBody {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------- cv */
+.cv {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.cvTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--p-ink);
+}
+
+.cvBody {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+
+.cvBtn {
+  width: fit-content;
+}
+
+/* -------------------------------------------------------------- responsif */
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 44px);
+  }
+
+  /* Di satu kolom keterangan jadi deret tiga, bukan tumpukan panjang. */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 20px;
+    padding-bottom: clamp(20px, 2.4vw, 28px);
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    max-width: none;
+  }
+
+  .channel {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+
+  /* Tombol salin turun ke bawah alamat, rata kiri, tidak mengecil. */
+  .copy {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 6px;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .cvBtn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channelIcon,
+  .channelValue,
+  .copy {
+    transition: none;
+  }
+}

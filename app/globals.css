@@ -1,49 +1,280 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-geist-mono);
+
+  /* shadcn/ui membaca nama-nama ini; nilainya tetap token halaman. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-lg);
+}
+
+/* ---------------------------------------------------------------- tokens
+   Palette "white-link-blue" and type "manrope", dealt by taste-skill for a
+   software page / devtool trade. One system: these are the only colour,
+   spacing, type, radius and motion values the page may use. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --p-bg: #ffffff;
+  --p-surface: #f4f4f4;
+  /* Permukaan yang terangkat: pil menu, tombol, panel kecil. Di tema terang
+     ia sama dengan kertasnya sendiri — yang memisahkan cukup hairline. */
+  --p-raised: #ffffff;
+  --p-hover: #f4f4f4;
+  /* Garis cahaya di tepi atas benda terangkat. Di tema terang tidak perlu. */
+  --p-edge: transparent;
+  /* Bayangan jatuh. Di tema terang ia yang membuat panel kecil lepas dari
+     halaman; di tema gelap ia nyaris tak terlihat, dan elevasi dibawa oleh
+     permukaan yang lebih terang plus garis tepi. */
+  --p-shadow: color-mix(in oklab, #000000 14%, transparent);
+  --p-ink: #111111;
+  --p-muted: #6b6b6b;
+  --p-accent: #1a4be0;
+  --p-accent-ink: #ffffff;
+  --p-action: #1a4be0;
+  --p-action-ink: #ffffff;
+
+  /* one hairline, two weights */
+  --line: color-mix(in oklab, var(--p-ink) 11%, transparent);
+  --line-strong: color-mix(in oklab, var(--p-ink) 20%, transparent);
+
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-text: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+
+  --t-label: 13px;
+  --t-small: 14px;
+  --t-body: 16px;
+  --t-lead: 18px;
+  --t-card: 18px;
+  --t-h3: 24px;
+  --t-h2: clamp(30px, 1.72vw + 23.3px, 48px);
+  --t-h1: clamp(38px, 3.24vw + 25.4px, 72px);
+  --t-stat: clamp(28px, 0.952vw + 24.29px, 38px);
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-btn: 8px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-panel: 200ms;
+  --m-close: 120ms;
+  --m-slide: 240ms;
+  --dur: 180ms;
+
+  /* ------------------------------------------------------ shadcn aliases
+     Nama-nama shadcn hanya meneruskan token di atas, jadi tidak ada palet
+     kedua. Tema gelap tidak perlu mendefinisikannya ulang: nilai di bawah
+     ikut berubah saat token p-* berganti. */
+  --background: var(--p-bg);
+  --foreground: var(--p-ink);
+  --card: var(--p-raised);
+  --card-foreground: var(--p-ink);
+  --popover: var(--p-raised);
+  --popover-foreground: var(--p-ink);
+  --primary: var(--p-action);
+  --primary-foreground: var(--p-action-ink);
+  --secondary: var(--p-surface);
+  --secondary-foreground: var(--p-ink);
+  --muted: var(--p-surface);
+  --muted-foreground: var(--p-muted);
+  --accent: var(--p-hover);
+  --accent-foreground: var(--p-ink);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--p-action);
+  --radius: var(--r-md);
+}
+
+/* ---------------------------------------------------------- dark set
+   Bukan sekadar membalik tema terang. Di atas hitam, sebuah bidang harus
+   lebih terang dari halamannya untuk terlihat sebagai benda — kalau tidak,
+   yang tersisa hanya garis putih tipis. Jadi ada tangga: halaman, surface,
+   lalu raised. Teksnya diturunkan sedikit dari putih murni, karena putih
+   penuh di atas hitam menyilaukan dan membuat huruf tampak bergetar.
+   Warna aksi tetap biru, bukan putih, supaya identitasnya tidak hilang. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --p-bg: #0f1013;
+  --p-surface: #17191e;
+  --p-raised: #1c1e24;
+  --p-hover: #24262e;
+  --p-edge: color-mix(in oklab, #ffffff 6%, transparent);
+  --p-shadow: color-mix(in oklab, #000000 70%, transparent);
+  --p-ink: #e8e9ed;
+  --p-muted: #9b9da7;
+  --p-accent: #5b8cff;
+  --p-accent-ink: #0f1013;
+  --p-action: #5b8cff;
+  --p-action-ink: #0f1013;
+
+  /* Garis putih di atas hitam terbaca lebih keras daripada garis hitam di
+     atas putih, jadi bobotnya diturunkan, bukan dinaikkan. */
+  --line: color-mix(in oklab, #ffffff 9%, transparent);
+  --line-strong: color-mix(in oklab, #ffffff 17%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --p-bg: #0f1013;
+    --p-surface: #17191e;
+    --p-raised: #1c1e24;
+    --p-hover: #24262e;
+    --p-edge: color-mix(in oklab, #ffffff 6%, transparent);
+    --p-shadow: color-mix(in oklab, #000000 70%, transparent);
+    --p-ink: #e8e9ed;
+    --p-muted: #9b9da7;
+    --p-accent: #5b8cff;
+    --p-accent-ink: #0f1013;
+    --p-action: #5b8cff;
+    --p-action-ink: #0f1013;
+
+    --line: color-mix(in oklab, #ffffff 9%, transparent);
+    --line-strong: color-mix(in oklab, #ffffff 17%, transparent);
   }
+}
+
+/* --------------------------------------------------------- theme reveal
+   The theme change is a circle growing out of the button (View Transition
+   API). Both snapshots are stripped of the default cross-fade so only the
+   clip-path animation runs. Where the API is missing the switch is instant. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------------------------------------------------------------- base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  background: var(--p-bg);
+  /* Ruang untuk scrollbar selalu disediakan. Tanpa ini, mengunci gulir saat
+     menu atau layar awal terbuka menghapus scrollbar dan seluruh halaman
+     bergeser beberapa piksel. */
+  scrollbar-gutter: stable;
+  /* Latar bergerak di hero melebar sedikit keluar layar supaya tepinya tidak
+     terlihat. `clip` memotongnya tanpa membuat wadah gulir baru, jadi
+     posisi sticky di halaman Tentang tetap bekerja. */
+  overflow-x: clip;
+  transition: background-color 300ms var(--ease);
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    color-scheme: dark;
+    scroll-behavior: smooth;
   }
+}
+
+body {
+  margin: 0;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 300ms var(--ease),
+    color 300ms var(--ease);
+}
+
+::selection {
+  background: var(--p-ink);
+  color: var(--p-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------- kursor kustom
+   Saat lapisan kursor aktif, kursor bawaan disembunyikan di seluruh
+   halaman. Aturan ini sengaja berada di luar @layer supaya bisa menimpa
+   `cursor: pointer` yang dipasang utilitas Tailwind maupun CSS modul.
+   Di perangkat sentuh `data-cursor` tidak pernah dipasang. */
+html[data-cursor="on"],
+html[data-cursor="on"] body,
+html[data-cursor="on"] body * {
+  cursor: none;
+}
+
+html[data-cursor="on"] input,
+html[data-cursor="on"] textarea {
+  cursor: auto;
+}
+
+
+/* ------------------------------------------------------------- skip link
+   Tersembunyi sampai difokus, lalu muncul di pojok kiri atas sebagai tombol
+   biasa. Dipakai pengguna keyboard dan pembaca layar untuk melewati menu. */
+.skipLink {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--r-btn);
+  background: var(--p-action);
+  color: var(--p-action-ink);
+  font-size: var(--t-small);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 160ms var(--ease);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+  outline-offset: 3px;
 }
